@@ -1,0 +1,77 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Admin - Class Performance</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="p-4">
+  <div class="container">
+    <h2>Class Performance</h2>
+    <p><a href="{{ url_for('admin') }}" class="btn btn-sm btn-secondary">Back</a>
+       <a href="{{ url_for('logout') }}" class="btn btn-sm btn-secondary">Logout</a></p>
+
+    <div class="row">
+      <div class="col-md-6">
+        <div class="card p-3 mb-3">
+          <h5>Summary</h5>
+          <p><b>Total students:</b> {{ stats.total_students }}</p>
+          <p><b>Total passed (all subjects >= {{ pass_mark }}):</b> {{ stats.total_pass }}</p>
+          <p><b>Percentage passed:</b> {{ stats.percentage_pass }}%</p>
+          <p><b>Average pass percent:</b> {{ stats.avg_pass_percent }}%</p>
+        </div>
+
+        <div class="card p-3 mb-3">
+          <h5>Per-subject stats</h5>
+          <table class="table table-sm">
+            <thead><tr><th>Subject</th><th>Pass</th><th>Fail</th><th>Average</th></tr></thead>
+            <tbody>
+            {% for k in subjects %}
+              {% set v = stats.subj_stats[k] %}
+              <tr>
+                <td>{{ k }}</td>
+                <td>{{ v.pass }}</td>
+                <td>{{ v.fail }}</td>
+                <td>{{ v.avg }}</td>
+              </tr>
+            {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="col-md-6">
+        <div class="card p-3 mb-3">
+          <h5>Plots</h5>
+          {% for p in plots %}
+            <div class="mb-3">
+              <img src="{{ url_for('static', filename=p) }}" style="max-width:100%; border:1px solid #ddd; padding:4px;">
+            </div>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+
+    <hr>
+    <h5>Raw data preview (first 10 rows)</h5>
+    <table class="table table-sm table-bordered">
+      <thead>
+        <tr>
+          {% for col in stats.df.columns[:12] %}
+            <th>{{ col }}</th>
+          {% endfor %}
+        </tr>
+      </thead>
+      <tbody>
+        {% for _, row in stats.df.head(10).iterrows() %}
+        <tr>
+          {% for col in stats.df.columns[:12] %}
+            <td>{{ row[col] }}</td>
+          {% endfor %}
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</body>
+</html>

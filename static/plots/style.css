@@ -1,0 +1,162 @@
+/* ---------- Global Font + Layout ---------- */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap');
+
+body {
+    background: linear-gradient(135deg, #eef2f3, #d9e4f5);
+    font-family: 'Poppins', sans-serif;
+    margin: 0;
+    padding: 0;
+    color: #2b2b2b;
+}
+
+/* ---------- Universal Container ---------- */
+.container {
+    max-width: 1200px;
+    margin: auto;
+    padding: 20px;
+}
+
+/* ---------- Headings ---------- */
+h1, h2, h3, h4 {
+    font-weight: 600;
+    color: #1d3557;
+}
+
+/* ---------- Cards ---------- */
+.card {
+    background: white;
+    border-radius: 15px;
+    padding: 20px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+    margin-bottom: 25px;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 28px rgba(0,0,0,0.12);
+}
+
+/* ---------- Buttons ---------- */
+button, .btn {
+    padding: 10px 20px;
+    border-radius: 10px;
+    border: none;
+    font-weight: 500;
+    transition: 0.2s ease;
+    cursor: pointer;
+}
+
+.btn-primary {
+    background: #457b9d;
+    color: white;
+}
+
+.btn-primary:hover {
+    background: #1d3557;
+}
+
+.btn-success {
+    background: #2a9d8f;
+    color: white;
+}
+
+.btn-success:hover {
+    background: #1f776a;
+}
+
+.btn-danger {
+    background: #e63946;
+    color: white;
+}
+
+.btn-danger:hover {
+    background: #b72834;
+}
+
+/* ---------- Tables ---------- */
+.table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+}
+
+.table th {
+    background: #a8dadc;
+    padding: 12px;
+    font-weight: 600;
+}
+
+.table td {
+    padding: 12px;
+    border-bottom: 1px solid #f1f1f1;
+}
+
+.table tr:hover {
+    background: #f8f9fa;
+}
+
+/* ---------- Form Inputs ---------- */
+input.form-control, select, textarea {
+    width: 100%;
+    padding: 10px;
+    border-radius: 10px;
+    border: 1px solid #c9d6df;
+    margin-bottom: 15px;
+    background: #f8faff;
+    transition: 0.2s ease;
+}
+
+input:focus, textarea:focus, select:focus {
+    outline: none;
+    border-color: #457b9d;
+    background: #ffffff;
+    box-shadow: 0px 0px 5px rgba(69, 123, 157, 0.3);
+}
+
+/* ---------- Alerts ---------- */
+.alert {
+    padding: 12px 18px;
+    border-radius: 12px;
+    margin-bottom: 20px;
+    font-size: 14px;
+}
+
+.alert-success {
+    background: #d8f3dc;
+    color: #1b4332;
+}
+
+.alert-danger {
+    background: #ffe5e5;
+    color: #b00020;
+}
+
+/* ---------- Images & Charts ---------- */
+img {
+    max-width: 100%;
+    border-radius: 15px;
+    box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+}
+
+/* ---------- Links ---------- */
+a {
+    text-decoration: none;
+    color: #1d3557;
+    font-weight: 500;
+}
+
+a:hover {
+    color: #457b9d;
+}
+
+/* ---------- Preformatted Code Box ---------- */
+pre {
+    background: #ffffff;
+    padding: 15px;
+    border-radius: 12px;
+    box-shadow: 0px 4px 12px rgba(0,0,0,0.05);
+}
